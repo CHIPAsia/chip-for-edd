@@ -3,7 +3,7 @@ Contributors: chipasia, awisqirani, wanzulnet
 Tags: chip
 Requires at least: 4.7
 Tested up to: 6.5
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 7.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -26,6 +26,13 @@ This plugin will enable your Easy Digital Downloads site to be integrated with C
 Will be added later
 
 == Changelog ==
+
+= 1.1.1 2026-12-17 =
+* Security: bind CHIP callbacks to the EDD order, gateway, transaction id, brand, amount and currency before updating payment status.
+* Security: validate browser return payloads and use prepared MySQL advisory locks for paid confirmation.
+* Security: validate gateway responses and CHIP checkout URLs, and remove raw gateway data from checkout errors.
+* Security: sanitize callback inputs, verify signatures strictly and refresh the cached public key once on failure.
+* Added GitHub Actions CI (PHPUnit, PHPCS, PHPCompatibility, Plugin Check), release zip workflow, Dependabot config and PHPUnit tests.
 
 = 1.1.0 2024-09-30 =
 * Change platform from web to EDD
