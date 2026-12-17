@@ -1,1 +1,8 @@
 .vscode/
+vendor/
+node_modules/
+ci-build/
+dist/
+release_notes.md
+
+.phpunit.result.cache
