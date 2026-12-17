@@ -1,0 +1,45 @@
+name: Create Release Zip
+
+# A release created by deploy.yml with GITHUB_TOKEN does not trigger this
+# workflow; the deploy job attaches the zip itself.
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build and Upload Release Zip
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Prepare plugin folder
+        run: |
+          mkdir -p dist/chip-for-edd
+          git archive HEAD | tar -x -C dist/chip-for-edd
+          echo "✅ Prepared plugin folder"
+          ls -la dist/chip-for-edd
+
+      - name: Create zip file
+        run: |
+          cd dist
+          zip -r ../chip-for-edd.zip chip-for-edd
+          cd ..
+          echo "✅ Created zip file"
+          ls -la chip-for-edd.zip
+
+      - name: Upload release asset
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Unexpected release tag: $TAG"
+            exit 1
+          fi
+          gh release upload "$TAG" chip-for-edd.zip --clobber

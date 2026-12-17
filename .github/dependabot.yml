@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: composer
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      composer-dev:
+        patterns: ["*"]
+    # PHPUnit 13 needs PHP >= 8.4.1, but the CI matrix runs 8.1-8.6 and the
+    # plugin still supports PHP 7.1 at runtime, so a major bump fails CI on the
+    # older jobs. Keep patch/minor updates coming and ignore majors.
+    ignore:
+      - dependency-name: "phpunit/phpunit"
+        update-types: ["version-update:semver-major"]
