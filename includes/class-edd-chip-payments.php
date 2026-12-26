@@ -792,6 +792,29 @@ final class EDD_Chip_Payments {
 	}
 
 	/**
+	 * Whether the current requester may view the receipt for an order.
+	 *
+	 * The browser return has no nonce, so an authenticated owner or the order's
+	 * own checkout session is required before redirecting to the receipt URL.
+	 *
+	 * @param int $order_id EDD payment id.
+	 * @return bool
+	 */
+	private function can_view_receipt( $order_id ) {
+		if ( ! function_exists( 'edd_get_order' ) || ! function_exists( 'edd_can_view_receipt' ) ) {
+			return false;
+		}
+
+		$order = edd_get_order( $order_id );
+
+		if ( ! $order ) {
+			return false;
+		}
+
+		return (bool) edd_can_view_receipt( $order );
+	}
+
+	/**
 	 * Redirect to the configured failure page.
 	 */
 	private function redirect_to_failure() {
@@ -850,7 +873,15 @@ final class EDD_Chip_Payments {
 				$this->release_lock( $order_id );
 				edd_debug_log( '[INFO] Sending to success page' );
 				edd_empty_cart();
-				edd_redirect( edd_get_receipt_page_uri( $order_id ) );
+
+				if ( $this->can_view_receipt( $order_id ) ) {
+					edd_redirect( edd_get_receipt_page_uri( $order_id ) );
+					return;
+				}
+
+				edd_debug_log( '[INFO] Receipt redirect skipped for order #' . $order_id . ': requester cannot view receipt' );
+				$success_page = edd_get_option( 'success_page', 0 );
+				edd_redirect( ! empty( $success_page ) ? get_permalink( $success_page ) : home_url( '/' ) );
 				return;
 			} elseif ( 'error' === $status ) {
 				$new_status = 'failed';

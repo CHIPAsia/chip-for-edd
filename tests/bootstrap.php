@@ -81,6 +81,15 @@ function edd_update_option( $key, $value ) {
 function edd_get_payment_status( $id ) {
 	return isset( $GLOBALS['edd_test_payments'][ $id ]['status'] ) ? $GLOBALS['edd_test_payments'][ $id ]['status'] : false;
 }
+function edd_get_order( $id ) {
+	if ( ! isset( $GLOBALS['edd_test_payments'][ $id ] ) ) {
+		return false;
+	}
+	return (object) array_merge( array( 'id' => $id ), $GLOBALS['edd_test_payments'][ $id ] );
+}
+function edd_can_view_receipt( $order ) {
+	return ! empty( $GLOBALS['edd_test_can_view_receipt'] );
+}
 function edd_get_payment_transaction_id( $id ) {
 	return isset( $GLOBALS['edd_test_payments'][ $id ]['transaction_id'] ) ? $GLOBALS['edd_test_payments'][ $id ]['transaction_id'] : '';
 }
