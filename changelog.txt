@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.2 2026-12-26 =
+* Security: only redirect a paid browser return to the receipt page when EDD reports the requester can view that receipt (owner or checkout session); otherwise redirect to the generic success page without the receipt URL.
+* Added a unit test covering the receipt-visibility check used by the browser-return redirect.
+
 = 1.1.1 2026-12-17 =
 * Security: bind CHIP callbacks to the EDD order, gateway, transaction id, brand, amount and currency before updating payment status.
 * Security: validate browser return payloads and use prepared MySQL advisory locks for paid confirmation.
