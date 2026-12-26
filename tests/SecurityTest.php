@@ -152,6 +152,18 @@ class SecurityTest extends TestCase {
 		$this->assertSame( '', $this->gateway->get_public_key() );
 	}
 
+	public function test_can_view_receipt_requires_edd_permission_and_existing_order() {
+		$method = new ReflectionMethod( 'EDD_Chip_Payments', 'can_view_receipt' );
+		$method->setAccessible( true );
+
+		$GLOBALS['edd_test_can_view_receipt'] = false;
+		$this->assertFalse( $method->invoke( $this->gateway, 42 ) );
+
+		$GLOBALS['edd_test_can_view_receipt'] = true;
+		$this->assertTrue( $method->invoke( $this->gateway, 42 ) );
+		$this->assertFalse( $method->invoke( $this->gateway, 999 ) );
+	}
+
 	public function test_api_client_uses_tls_verification_and_encodes_query() {
 		$GLOBALS['edd_test_http']          = array();
 		$GLOBALS['edd_test_http_response'] = array(
