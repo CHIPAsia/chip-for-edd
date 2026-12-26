@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.3 2026-12-26 =
+* Security: add direct-access guards to the plugin PHP files.
+* Fixed: exclude tests, CI configuration, Composer metadata and development tooling from the release archive.
+
 = 1.1.2 2026-12-26 =
 * Security: only redirect a paid browser return to the receipt page when EDD reports the requester can view that receipt (owner or checkout session); otherwise redirect to the generic success page without the receipt URL.
 * Added a unit test covering the receipt-visibility check used by the browser-return redirect.
