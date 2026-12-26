@@ -2,8 +2,8 @@
 Contributors: chipasia, awisqirani, wanzulnet
 Tags: chip
 Requires at least: 4.7
-Tested up to: 6.5
-Stable tag: 1.1.1
+Tested up to: 7.2
+Stable tag: 1.1.2
 Requires PHP: 7.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -26,6 +26,10 @@ This plugin will enable your Easy Digital Downloads site to be integrated with C
 Will be added later
 
 == Changelog ==
+
+= 1.1.2 2026-12-26 =
+* Security: only redirect a paid browser return to the receipt page when EDD reports the requester can view that receipt (owner or checkout session); otherwise redirect to the generic success page without the receipt URL.
+* Added a unit test covering the receipt-visibility check used by the browser-return redirect.
 
 = 1.1.1 2026-12-17 =
 * Security: bind CHIP callbacks to the EDD order, gateway, transaction id, brand, amount and currency before updating payment status.
