@@ -17,6 +17,10 @@
  * @package CHIP_For_EDD
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Main plugin bootstrap class.
  */
