@@ -7,6 +7,10 @@
 
 namespace CHIP\EDD;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! defined( 'EDD_CHIP_ROOT_URL' ) ) {
 	define( 'EDD_CHIP_ROOT_URL', 'https://gate.chip-in.asia/api' );
 }

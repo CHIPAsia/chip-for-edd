@@ -5,6 +5,10 @@
  * @package CHIP_For_EDD
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * CHIP payment gateway for Easy Digital Downloads.
  */
